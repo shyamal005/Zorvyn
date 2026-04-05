@@ -1,0 +1,18 @@
+package com.zorvyn.finance.support;
+
+import java.time.LocalDate;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+public final class DateOrder {
+
+    private DateOrder() {}
+
+    /** Both bounds are optional; when both present, enforces from <= to. */
+    public static void require(LocalDate from, LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Parameter 'from' must be on or before 'to'");
+        }
+    }
+}
